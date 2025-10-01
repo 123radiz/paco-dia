@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colitas Contentas | Productos para Mascotas</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Font Awesome para iconos (como el de WhatsApp y Facebook) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Configuración de fuente y colores llamativos */
+        :root {
+            --color-primary: #ec4899; /* Fuchsia 500 - Color Llamativo Principal */
+            --color-secondary: #06b6d4; /* Cyan 500 - Color Llamativo Secundario */
+            --color-bg: #fdf2f8; /* Fondo muy claro para contraste */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+        }
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+
+        /* Estilo para un scroll suave en todos los navegadores */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animación de hover para las tarjetas de productos */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3); /* Sombra con color primario */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación Fija -->
+    <nav class="sticky top-0 z-50 bg-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Nombre de la Tienda: Colitas Contentas -->
+                <a href="#inicio" class="flex-shrink-0">
+                    <span class="text-3xl font-extrabold text-primary">Colitas</span><span class="text-3xl font-extrabold text-secondary">Contentas</span>
+                </a>
+                
+                <!-- Botones de Navegación (Desktop) -->
+                <div class="hidden md:flex md:space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150 font-bold">Inicio</a>
+                    <a href="#camas" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">Camas</a>
+                    <a href="#platos" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">Platos</a>
+                    <a href="#accesorios" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">Accesorios</a>
+                    <a href="#ropa" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">Ropa</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition duration-150">Contacto</a>
+                </div>
+
+                <!-- Botón de Menú Móvil -->
+                <button id="menu-button" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary hover:bg-pink-100 focus:outline-none transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Abrir menú principal</span>
+                    <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (oculto por defecto) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150 font-bold">Inicio</a>
+                <a href="#camas" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150">Camas</a>
+                <a href="#platos" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150">Platos</a>
+                <a href="#accesorios" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150">Accesorios</a>
+                <a href="#ropa" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150">Ropa</a>
+                <a href="#contacto" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition duration-150">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- SECCIÓN 1: PORTADA / INICIO (Hero) - CON IMAGEN DE FONDO MÁS CLARA -->
+        <section id="inicio" 
+                 class="relative overflow-hidden pt-24 pb-32 sm:pt-32 sm:pb-40 bg-gray-900" 
+                 style="background-image: url('https://i.postimg.cc/GBtHqcS2/A-website-homepage-screenshot-for-an-online-pet-st.png'); background-size: cover; background-position: center; min-height: 70vh;">
+            
+            <!-- Overlay con menor opacidad (opacity-20) para mayor claridad de la imagen -->
+            <div class="absolute inset-0 bg-black opacity-20"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight">
+                    <span class="block">La felicidad de tu <span class="text-primary">Mascota</span></span>
+                    <span class="block text-secondary mt-2">comienza aquí.</span>
+                </h1>
+                <p class="mt-6 text-lg max-w-2xl mx-auto text-gray-100">
+                    Explora nuestra colección de productos de alta calidad: camas acogedoras, platos divertidos, accesorios geniales y la ropa más tierna.
+                </p>
+                <div class="mt-10 flex justify-center">
+                    <a href="#camas" class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-primary hover:bg-pink-600 transition duration-300 transform hover:scale-105">
+                        ¡Explora Productos!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CAMAS PARA MASCOTAS -->
+        <section id="camas" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">
+                    Camas para Mascotas <span class="text-primary">Acogedoras</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Producto 1: Cama 1 (Imagen 1) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://i.postimg.cc/svg3Cnsc/1000033210-1.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x480/ec4899/ffffff?text=Cama+Acogedora'" 
+                             alt="Cama para mascota gris y blanca">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Cama Nube de Confort</h3>
+                            <p class="mt-2 text-gray-600">El lugar perfecto para la siesta. Suave y con soporte ortopédico.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$39.99</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2: Cama 2 (Imagen 2) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://i.postimg.cc/crk0xQLk/1000033211.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x480/ec4899/ffffff?text=Cama+Peluche'" 
+                             alt="Cama redonda de peluche color rosa">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Cama Ultra-Suave de Peluche</h3>
+                            <p class="mt-2 text-gray-600">Diseño redondo y peludo para una sensación de seguridad y calor.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$49.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto Placeholder para completar fila -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://placehold.co/600x480/ec4899/ffffff?text=Cama+Especial" 
+                             alt="Cama de descanso moderna para mascotas">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Cama Relax Anti-Ansiedad</h3>
+                            <p class="mt-2 text-gray-600">Bordes elevados para apoyar la cabeza y reducir el estrés.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$65.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PLATOS -->
+        <section id="platos" class="py-16 sm:py-24 bg-secondary/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">
+                    Platos <span class="text-secondary">Prácticos</span> y Modernos
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                    
+                    <!-- Producto 3: Plato 1 (Imagen 3) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-64 object-cover object-center" 
+                             src="https://i.postimg.cc/0z6xbb61/1000033473.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/06b6d4/ffffff?text=Plato+Doble+Elevado'" 
+                             alt="Plato doble elevado para comida y agua">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Set de Platos Dobles Elevados</h3>
+                            <p class="mt-2 text-gray-600">Mejora la digestión y postura de tu mascota al comer.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-primary">$25.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 4: Plato 2 (Imagen 4) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-64 object-cover object-center" 
+                             src="https://i.postimg.cc/3ky7ddyC/1000045741.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/06b6d4/ffffff?text=Plato+Lento'" 
+                             alt="Plato para comer lento anti-atragantamiento">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Plato de Alimentación Lenta</h3>
+                            <p class="mt-2 text-gray-600">Diseño anti-gula para prevenir atragantamientos y obesidad.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-primary">$18.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ACCESORIOS -->
+        <section id="accesorios" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">
+                    Accesorios <span class="text-primary">Imprescindibles</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Producto 5: Accesorio 1 (Imagen 5) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden lg:col-span-1">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://i.postimg.cc/XX3VQjPK/1000053404-1.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x480/ec4899/ffffff?text=Correa+Entrenamiento'" 
+                             alt="Correa de entrenamiento ajustable para perro">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Correa Táctica de Entrenamiento</h3>
+                            <p class="mt-2 text-gray-600">Resistente y cómoda para paseos largos y control total.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$15.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto Placeholder para rellenar (Accesorios) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden lg:col-span-1">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://placehold.co/600x480/06b6d4/ffffff?text=Juguetes+Interactivos" 
+                             alt="Juguetes interactivos para estimular a la mascota">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Juguetes Interactivos</h3>
+                            <p class="mt-2 text-gray-600">Mantiene a tu amigo entretenido por horas.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$12.50</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto Placeholder para rellenar (Accesorios) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden lg:col-span-1">
+                        <img class="w-full h-72 object-cover object-center" 
+                             src="https://placehold.co/600x480/ec4899/ffffff?text=Kit+Higiene" 
+                             alt="Kit de cepillos y guantes para aseo de mascotas">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Kit de Higiene Premium</h3>
+                            <p class="mt-2 text-gray-600">Todo lo necesario para mantener a tu mascota limpia y feliz.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-secondary">$30.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: ROPA PARA MASCOTAS -->
+        <section id="ropa" class="py-16 sm:py-24 bg-secondary/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">
+                    Ropa para Mascotas <span class="text-secondary">con Estilo</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    
+                    <!-- Producto 6: Ropa 1 (Imagen 6) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-64 object-cover object-center" 
+                             src="https://i.postimg.cc/svg3CnsQ/1000061590.png" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/06b6d4/ffffff?text=Chaqueta+Perro'" 
+                             alt="Chaqueta roja y azul con capucha para perro">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Chaqueta Impermeable de Invierno</h3>
+                            <p class="mt-2 text-gray-600">Mantén a tu mascota seca y abrigada con el mejor estilo.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-primary">$29.99</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto Placeholder para rellenar (Ropa) -->
+                    <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img class="w-full h-64 object-cover object-center" 
+                             src="https://placehold.co/600x400/ec4899/ffffff?text=Bandanas+Trendy" 
+                             alt="Conjunto de bandanas con diseños a la moda para mascotas">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold text-gray-900">Bandanas con Diseños Trendy</h3>
+                            <p class="mt-2 text-gray-600">El accesorio de moda perfecto para cualquier ocasión.</p>
+                            <span class="mt-3 inline-block text-2xl font-bold text-primary">$8.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: CONTACTO Y REDES SOCIALES -->
+        <section id="contacto" class="py-16 sm:py-24 bg-primary">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold text-white mb-6">
+                    ¡Síguenos y Contáctanos!
+                </h2>
+                <p class="text-lg text-pink-100 mb-8">
+                    Habla con nosotros por WhatsApp (5615864343) o comparte la página con **Paco dia** en Facebook.
+                </p>
+                
+                <div class="flex justify-center space-x-6 flex-wrap gap-4">
+                    <!-- Botón de WhatsApp -->
+                    <a href="https://wa.me/5615864343" target="_blank" class="inline-flex items-center px-6 py-3 border border-transparent text-lg font-bold rounded-full shadow-2xl text-white bg-green-500 hover:bg-green-600 transition duration-300 transform hover:scale-105 min-w-[200px] justify-center">
+                        <!-- Icono original de WhatsApp (Font Awesome) -->
+                        <i class="fab fa-whatsapp text-2xl mr-2"></i>
+                        WhatsApp
+                    </a>
+                    
+                    <!-- Botón de Facebook (Para compartir la URL de la página con el texto "Paco dia") -->
+                    <a id="facebook-share-button" href="https://www.facebook.com/sharer/sharer.php?u=" target="_blank" class="inline-flex items-center px-6 py-3 border border-transparent text-lg font-bold rounded-full shadow-2xl text-white bg-blue-600 hover:bg-blue-700 transition duration-300 transform hover:scale-105 min-w-[200px] justify-center">
+                        <!-- Icono original de Facebook (Font Awesome) -->
+                        <i class="fab fa-facebook-f text-2xl mr-2"></i>
+                        Paco dia
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-gray-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <!-- Año Actualizado a 2025 -->
+            <p>&copy; 2025 Colitas Contentas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Manejo del menú móvil (Abrir/Cerrar)
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const facebookButton = document.getElementById('facebook-share-button');
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Cerrar el menú móvil después de hacer clic en un enlace
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         menuButton.click(); // Simula el clic para cerrar el menú
+                    }
+                });
+            });
+
+            // Configurar el enlace de Facebook para compartir la URL actual
+            // Esto es crucial para que funcione una vez publicado en GitHub Pages o cualquier otro dominio.
+            if (facebookButton) {
+                const currentUrl = window.location.href;
+                // Reemplaza el marcador de posición en el href con la URL actual
+                facebookButton.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(currentUrl);
+            }
+        });
+    </script>
+</body>
+</html>
